@@ -6,9 +6,9 @@ RUN mkdir /opt/tomcat
 # RUN cd /tmp && tar xvfz tomcat-8.5.37.tar.gz
 # RUN mv /tmp/apache-tomcat-8.5.37/* /opt/tomcat/
 # RUN rm /tmp/tomcat-8.5.37.tar.gz
-ADD tomcat-8.5.37.tar.gz /tmp
+ADD code/tomcat-8.5.37.tar.gz /tmp
 RUN mv /tmp/apache-tomcat-8.5.37/* /opt/tomcat/
-COPY myapp.war /opt/tomcat/webapps
+COPY code/myapp.war /opt/tomcat/webapps
 EXPOSE 8080
 ENTRYPOINT ["/opt/tomcat/bin/catalina.sh", "run"]  ## JSON Format
 # ENTRYPOINT /opt/tomcat/bin/catalina.sh run  ## Shell Format
